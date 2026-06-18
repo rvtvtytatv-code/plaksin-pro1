@@ -1,0 +1,677 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Вячеслав Плаксин — новости, статьи, интервью и консультации</title>
+  <meta name="description" content="Новости, статьи, интервью и консультации Вячеслава Плаксина — эксперта по безопасности критической инфраструктуры." />
+  <style>
+    :root{
+      --bg:#f7f4f1;
+      --card:#ffffff;
+      --ink:#07182d;
+      --muted:#66717f;
+      --blue:#0878dc;
+      --blue2:#005eb8;
+      --line:#e8e2dc;
+      --shadow:0 24px 70px rgba(7,24,45,.11);
+      --radius:26px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:Inter,Arial,sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    .wrap{width:min(1210px,calc(100% - 40px));margin:0 auto}
+
+    .top{
+      position:sticky;
+      top:0;
+      z-index:50;
+      background:rgba(247,244,241,.92);
+      backdrop-filter:blur(18px);
+      border-bottom:1px solid rgba(232,226,220,.9);
+    }
+    .nav{height:82px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{font-size:23px;line-height:1;font-weight:950;letter-spacing:-.055em;white-space:nowrap}
+    .brand span{display:block;margin-bottom:5px;font-size:12px;line-height:1;font-weight:950;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+    .menu{display:flex;align-items:center;gap:30px;color:#384454;font-weight:900;font-size:15px}
+    .menu a{transition:.22s}
+    .menu a:hover{color:var(--blue)}
+    .burger{display:none;border:1px solid var(--line);background:white;border-radius:14px;width:46px;height:42px;font-size:22px;cursor:pointer}
+
+    .btn{
+      border:0;
+      border-radius:999px;
+      min-height:52px;
+      padding:14px 22px;
+      background:var(--blue);
+      color:white;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      font-weight:950;
+      cursor:pointer;
+      box-shadow:0 16px 34px rgba(8,120,220,.19);
+      transition:transform .24s, background .24s, box-shadow .24s;
+    }
+    .btn:hover{background:var(--blue2);transform:translateY(-2px);box-shadow:0 20px 42px rgba(8,120,220,.25)}
+    .btn.light{background:white;color:var(--blue);border:1px solid var(--line);box-shadow:none}
+
+    /*
+      HERO. Фото берётся строго из корня public: /hero.jpg
+      Положи нужную фотографию в plaksin_site/public/hero.jpg
+    */
+    .hero{
+      position:relative;
+      min-height:calc(100vh - 82px);
+      isolation:isolate;
+      overflow:hidden;
+      color:white;
+      background:linear-gradient(115deg,#aeb5bd 0%,#6d7783 39%,#11283f 70%,#07182d 100%);
+    }
+    .hero::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      z-index:-1;
+      background:
+        linear-gradient(90deg, rgba(7,24,45,.02) 0%, rgba(7,24,45,.26) 42%, rgba(7,24,45,.78) 73%, rgba(7,24,45,.94) 100%),
+        radial-gradient(circle at 76% 24%, rgba(8,120,220,.26), transparent 34%);
+      pointer-events:none;
+    }
+    .hero-photo{
+      position:absolute;
+      z-index:-2;
+      inset:0;
+      width:100%;
+      height:100%;
+      max-width:none;
+      object-fit:cover;
+      object-position:left center;
+      filter:saturate(.94) contrast(.98);
+      pointer-events:none;
+      user-select:none;
+    }
+    .hero-grid{
+      min-height:calc(100vh - 82px);
+      display:grid;
+      grid-template-columns:minmax(320px,1fr) minmax(430px,610px);
+      align-items:center;
+      gap:54px;
+      padding:54px 0;
+    }
+    .hero-name{
+      align-self:start;
+      padding-top:12px;
+      text-shadow:0 16px 35px rgba(0,0,0,.25);
+    }
+    .hero-name strong{display:block;font-size:clamp(30px,3.8vw,58px);line-height:.94;letter-spacing:-.065em;color:white}
+    .hero-name span{display:block;margin-bottom:10px;font-size:13px;line-height:1;font-weight:950;letter-spacing:.12em;text-transform:uppercase;color:#8dccff}
+
+    .hero-content{
+      width:100%;
+      justify-self:end;
+      min-height:620px;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+    }
+    .hero-kicker{font-size:14px;font-weight:950;letter-spacing:.12em;text-transform:uppercase;color:#8dccff;margin-bottom:16px}
+    .hero-title{font-size:clamp(42px,5.7vw,82px);line-height:.91;letter-spacing:-.08em;margin:0 0 26px;color:white;text-shadow:0 18px 48px rgba(0,0,0,.30)}
+    .quote-card{
+      min-height:250px;
+      overflow:hidden;
+      border:0;
+      border-radius:0;
+      background:transparent;
+      box-shadow:none;
+      padding:0;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+    }
+    .quote-label{font-size:13px;font-weight:950;letter-spacing:.12em;text-transform:uppercase;color:#b9ddff;margin-bottom:16px;text-shadow:0 14px 34px rgba(0,0,0,.35)}
+    .quote-card p{
+      margin:0;
+      font-size:clamp(27px,2.55vw,46px);
+      line-height:1.13;
+      font-weight:950;
+      letter-spacing:-.06em;
+      color:white;
+      max-height:none;
+      overflow:hidden;
+      text-shadow:0 18px 48px rgba(0,0,0,.42);
+      transition:opacity .28s ease, transform .28s ease;
+    }
+    .quote-card p.switching{opacity:0;transform:translateY(8px)}
+    .hero-links{display:grid;grid-template-columns:1fr;gap:16px;margin-top:30px}
+    .hero-link{
+      min-height:76px;
+      padding:18px 28px;
+      border:0;
+      border-radius:26px;
+      background:rgba(255,255,255,.10);
+      backdrop-filter:blur(14px);
+      box-shadow:0 22px 58px rgba(0,0,0,.18);
+      color:white;
+      font-size:22px;
+      line-height:1.1;
+      font-weight:950;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:18px;
+      transition:.24s;
+    }
+    .hero-link:hover{background:rgba(8,120,220,.82);transform:translateY(-2px)}
+    .hero-link small{font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:#d9ecff;white-space:nowrap}
+
+    section{padding:78px 0}
+    .section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:32px}
+    .eyebrow{font-size:24px;line-height:1;font-weight:950;letter-spacing:-.055em;color:var(--blue)}
+    .title{font-size:clamp(34px,4.4vw,64px);line-height:.96;letter-spacing:-.07em;margin:8px 0 0;color:var(--ink)}
+    .muted{color:var(--muted)}
+
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{background:var(--card);border:1px solid rgba(232,226,220,.94);border-radius:24px;overflow:hidden;box-shadow:0 10px 34px rgba(7,24,45,.045);transition:.35s;cursor:pointer}
+    .card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+    .thumb{width:100%;aspect-ratio:1.42/1;background:linear-gradient(135deg,#dce9f5,#f7f4f1);object-fit:cover}
+    .pad{padding:20px}
+    .date{font-size:12px;color:var(--muted);font-weight:850}
+    .tag{font-size:12px;font-weight:950;color:var(--blue);text-transform:uppercase;letter-spacing:.07em;margin-top:4px}
+    .card h3{font-size:22px;line-height:1.08;letter-spacing:-.045em;margin:12px 0 12px}
+    .read{color:var(--blue);font-size:13px;font-weight:950}
+    .empty{grid-column:1/-1;background:white;border:1px dashed var(--line);border-radius:24px;padding:32px;color:var(--muted)}
+
+    .quote-section{background:white}
+    .quote-wrap{display:grid;grid-template-columns:.65fr 1.35fr;gap:42px;align-items:center}
+    .quote-text{
+      min-height:230px;
+      overflow:hidden;
+      background:transparent;
+      border:0;
+      border-radius:0;
+      padding:0;
+      display:flex;
+      align-items:center;
+      font-size:clamp(24px,2.4vw,38px);
+      font-weight:950;
+      line-height:1.22;
+      letter-spacing:-.055em;
+      text-shadow:0 18px 58px rgba(7,24,45,.12);
+      transition:opacity .28s ease, transform .28s ease;
+    }
+    .quote-text.switching{opacity:0;transform:translateY(8px)}
+
+    .manuals{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+    .manual{background:white;border:1px solid var(--line);border-radius:30px;display:grid;grid-template-columns:.72fr 1fr;gap:0;overflow:hidden;box-shadow:var(--shadow)}
+    .manual-img{position:relative;min-height:260px;background:linear-gradient(135deg,#07182d,#0878dc);display:flex;align-items:center;justify-content:center;text-align:center;color:white;font-size:24px;font-weight:950;overflow:hidden}
+    .manual-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    .manual-img span{position:relative;z-index:2;text-shadow:0 14px 30px rgba(0,0,0,.38)}
+    .manual-img::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(7,24,45,.46),rgba(7,24,45,.10));z-index:1}
+    .manual .pad{padding:30px}
+    .manual h3{font-size:28px;line-height:1.05;letter-spacing:-.055em;margin:0 0 14px}
+
+    .about{background:white}
+    .about-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:46px;align-items:center}
+    .portrait{width:100%;border-radius:36px;aspect-ratio:4/5;object-fit:cover;background:#e7e1da;box-shadow:var(--shadow)}
+    .bio-text{font-size:19px;line-height:1.72;margin:18px 0 0}
+    .directions{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px}
+    .pill{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:13px 17px;font-weight:950;font-size:14px}
+
+    .consult-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+    .consult{background:white;border:1px solid var(--line);border-radius:24px;padding:22px;min-height:214px;box-shadow:0 10px 34px rgba(7,24,45,.04)}
+    .consult h3{margin:0 0 12px;font-size:20px;line-height:1.1;letter-spacing:-.045em}
+    .consult p{line-height:1.45}
+    .price{margin-top:18px;color:var(--blue);font-weight:950}
+    .consult-form-box{
+      margin-top:28px;
+      background:#07182d;
+      color:white;
+      border-radius:32px;
+      padding:30px;
+      display:grid;
+      grid-template-columns:.75fr 1.25fr;
+      gap:28px;
+      align-items:start;
+      box-shadow:0 26px 70px rgba(7,24,45,.16);
+    }
+    .consult-form-box p{margin:12px 0 0;color:#dce8f4;line-height:1.55}
+    .consult-form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .consult-form .wide{grid-column:1/-1}
+    .consult-form input,.consult-form textarea,.consult-form select{
+      width:100%;
+      border:1px solid rgba(255,255,255,.14);
+      border-radius:18px;
+      padding:15px 16px;
+      background:rgba(255,255,255,.09);
+      color:white;
+      font:inherit;
+      outline:none;
+    }
+    .consult-form select option{color:#07182d}
+    .consult-form textarea{min-height:118px;resize:vertical}
+    .consult-form input::placeholder,.consult-form textarea::placeholder{color:rgba(255,255,255,.68)}
+    .form-note{grid-column:1/-1;min-height:22px;font-weight:900;color:#a8d8ff}
+
+    .socials{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+    .social{
+      background:white;
+      border:1px solid var(--line);
+      border-radius:24px;
+      min-height:102px;
+      padding:24px;
+      display:grid;
+      grid-template-columns:56px 1fr;
+      align-items:center;
+      gap:18px;
+      font-size:18px;
+      font-weight:950;
+      transition:transform .24s, box-shadow .24s, border-color .24s;
+    }
+    .social:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:rgba(8,120,220,.30)}
+    .social-logo{width:52px;height:52px;justify-self:center;border-radius:15px;object-fit:contain;display:block}
+    .social span{display:flex;align-items:center;min-height:52px;line-height:1}
+
+    .footer{padding:44px 0;border-top:1px solid var(--line);color:var(--muted);font-size:15px}
+
+    .modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(7,24,45,.62);z-index:100;padding:20px}
+    .modal.open{display:flex}
+    .modal-card{background:white;border-radius:30px;width:min(980px,100%);max-height:88vh;overflow:auto;padding:26px}
+    .modal-close{float:right;border:0;background:#f0f0f0;border-radius:50%;width:40px;height:40px;cursor:pointer;font-size:26px;line-height:1}
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
+    .gallery img{aspect-ratio:1.3/1;object-fit:cover;border-radius:16px}
+
+    .reveal{opacity:0;transform:translateY(30px);transition:opacity .72s ease, transform .72s ease}
+    .reveal.show{opacity:1;transform:translateY(0)}
+
+    @media(max-width:1080px){
+      .hero-grid{grid-template-columns:1fr;align-items:end;min-height:760px}
+      .hero-content{min-height:auto;justify-self:stretch;max-width:720px;margin-left:auto}
+      .hero-title{font-size:58px}
+      .cards,.directions{grid-template-columns:repeat(2,1fr)}
+      .consult-grid{grid-template-columns:repeat(2,1fr)}
+      .socials{grid-template-columns:repeat(2,1fr)}
+      .quote-wrap,.about-grid{grid-template-columns:1fr}
+    }
+
+    @media(max-width:720px){
+      .wrap{width:min(100% - 24px,1210px)}
+      .nav{height:72px}
+      .brand{font-size:20px}
+      .brand span{font-size:10px}
+      .burger{display:block}
+      .menu{display:none;position:absolute;left:12px;right:12px;top:72px;background:white;border:1px solid var(--line);border-radius:22px;padding:18px;flex-direction:column;align-items:flex-start;color:var(--ink)}
+      .menu.open{display:flex}
+      .hero{min-height:auto}
+      .hero-photo{inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:28% center;opacity:1}
+      .hero-grid{min-height:720px;padding:24px 0 30px;gap:26px}
+      .hero-name strong{font-size:34px}
+      .hero-name span{font-size:10px}
+      .hero-title{font-size:42px;margin-bottom:18px}
+      .hero-kicker{font-size:11px;margin-bottom:12px}
+      .quote-card{min-height:230px;padding:0;border-radius:0}
+      .quote-card p{font-size:24px}
+      .hero-link{font-size:18px;min-height:64px;padding:16px 18px}
+      .hero-link small{font-size:11px}
+      section{padding:58px 0}
+      .section-head{display:block}
+      .cards,.manuals,.manual,.consult-grid,.directions,.socials{grid-template-columns:1fr}
+      .manual-img{min-height:230px}
+      .consult-form-box{grid-template-columns:1fr;padding:22px}
+      .consult-form{grid-template-columns:1fr}
+      .quote-text{min-height:220px;font-size:22px}
+      .gallery{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap nav">
+      <a class="brand" href="#top"><span>эксперт по безопасности</span>Вячеслав Плаксин</a>
+      <nav class="menu" id="menu">
+        <a href="#news">Новости</a>
+        <a href="#articles">Статьи</a>
+        <a href="#interview">Интервью</a>
+        <a href="#consult">Консультации</a>
+        <a href="#socials">Соцсети</a>
+      </nav>
+      <button class="burger" id="burger" aria-label="Открыть меню">☰</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <img class="hero-photo" src="./hero.jpg" alt="Вячеслав Плаксин" onerror="this.style.display='none'">
+      <div class="wrap hero-grid">
+        <div class="hero-name reveal">
+          <span>эксперт по безопасности</span>
+          <strong>Вячеслав<br>Плаксин</strong>
+        </div>
+
+        <div class="hero-content reveal">
+          <div class="hero-kicker">Цитаты из выступлений и интервью</div>
+          <h1 class="hero-title">Мысли о безопасности критической инфраструктуры</h1>
+
+          <div class="quote-card" aria-live="polite">
+            <div class="quote-label">Цитата</div>
+            <p id="heroQuote">Безопасность страны начинается с безопасности каждого отдельного объекта.</p>
+          </div>
+
+          <div class="hero-links">
+            <a class="hero-link" href="#consult"><span>Запись на консультацию</span><small>перейти</small></a>
+            <a class="hero-link" href="#socials"><span>Мои соцсети</span><small>читать и смотреть</small></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="news">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <div class="eyebrow">Новости</div>
+            <h2 class="title">Последние публикации</h2>
+          </div>
+          <a class="btn light" href="#news">Все публикации</a>
+        </div>
+        <div class="cards" id="newsGrid">
+          <div class="empty">Новости появятся здесь после добавления через админ-панель.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="quote-section" id="articles">
+      <div class="wrap quote-wrap reveal">
+        <div>
+          <h2 class="title">Цитаты</h2>
+        </div>
+        <div class="quote-text" id="rotatingQuote">Безопасность страны начинается с безопасности каждого отдельного объекта.</div>
+      </div>
+    </section>
+
+    <section id="interview">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <div class="eyebrow">Материалы</div>
+            <h2 class="title">Методички и практические материалы</h2>
+          </div>
+        </div>
+        <div class="manuals">
+          <article class="manual reveal">
+            <div class="manual-img">
+              <img src="./method-terror.jpg" alt="Методичка по террористическим угрозам" onerror="this.remove()">
+              <span>PDF<br>Антитеррор</span>
+            </div>
+            <div class="pad">
+              <h3>Правила поведения при террористических угрозах</h3>
+              <p class="muted">Краткая методичка для распространения и просвещения.</p>
+              <a class="btn" href="./terror-method.pdf" download>Скачать методичку</a>
+            </div>
+          </article>
+
+          <article class="manual reveal">
+            <div class="manual-img">
+              <img src="./method-bpla.jpg" alt="Методичка по защите от БПЛА" onerror="this.remove()">
+              <span>PDF<br>БПЛА</span>
+            </div>
+            <div class="pad">
+              <h3>Защита от угроз беспилотных летательных аппаратов</h3>
+              <p class="muted">Практический материал по современным угрозам и мерам защиты.</p>
+              <a class="btn" href="./bpla-method.pdf" download>Скачать методичку</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="about">
+      <div class="wrap about-grid reveal">
+        <img class="portrait" src="./plaksin.jpg" alt="Вячеслав Плаксин" onerror="this.onerror=null;this.src='./hero.jpg'">
+        <div>
+          <div class="eyebrow">About</div>
+          <h2 class="title">Вячеслав Плаксин</h2>
+          <p class="bio-text">Ведущий эксперт в области защиты критической инфраструктуры с более чем 20-летним практическим опытом. Председатель Комиссии по развитию отрасли технических средств защиты объектов критической инфраструктуры. Руководитель рабочей группы Координационного совета РОССЕТИ—ОПОРА РОССИИ по направлению интегрированных систем защиты критической энергоинфраструктуры от угроз БПЛА.</p>
+          <div class="directions">
+            <div class="pill">Видеонаблюдение</div>
+            <div class="pill">Пожарная безопасность</div>
+            <div class="pill">Антитеррор</div>
+            <div class="pill">Защита от БПЛА</div>
+            <div class="pill">Инфобезопасность</div>
+            <div class="pill">Оценка уязвимости</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="consult">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <div class="eyebrow">Консультации</div>
+            <h2 class="title">Форматы работы</h2>
+          </div>
+        </div>
+        <div class="consult-grid">
+          <div class="consult reveal"><h3>Только спросить</h3><p class="muted">Самый простой вариант: один вопрос через почту — расширенный ответ.</p><div class="price">5 000 ₽ / ответ</div></div>
+          <div class="consult reveal"><h3>Онлайн-консультация</h3><p class="muted">Видеосвязь, почта или мессенджеры для клиентов из любых городов.</p><div class="price">5 000 ₽ / 30 мин</div></div>
+          <div class="consult reveal"><h3>Личная консультация</h3><p class="muted">Очная встреча в Москве для глубокого разбора ситуации.</p><div class="price">Индивидуально</div></div>
+          <div class="consult reveal"><h3>Стратегическая сессия</h3><p class="muted">Командная работа от анализа уязвимостей до стратегии безопасности.</p><div class="price">От 2 часов</div></div>
+          <div class="consult reveal"><h3>Годовая подписка</h3><p class="muted">Комплексное сопровождение технической и информационной безопасности.</p><div class="price">Индивидуально</div></div>
+        </div>
+        <div class="consult-form-box reveal">
+          <div>
+            <div class="eyebrow">Заявка</div>
+            <h3 style="font-size:32px;line-height:1.05;letter-spacing:-.055em;margin:10px 0 0;color:white">Запись на консультацию</h3>
+            <p>Заполните форму. Заявка сохранится в админ-панели, после чего с вами можно будет связаться и согласовать формат консультации.</p>
+          </div>
+          <form class="consult-form" id="consultForm">
+            <input name="name" placeholder="Ваше имя" required>
+            <input name="contact" placeholder="Телефон / Telegram / email" required>
+            <select name="format" class="wide">
+              <option value="Только спросить">Только спросить</option>
+              <option value="Онлайн-консультация">Онлайн-консультация</option>
+              <option value="Личная консультация">Личная консультация</option>
+              <option value="Стратегическая сессия">Стратегическая сессия</option>
+              <option value="Годовая подписка">Годовая подписка</option>
+            </select>
+            <textarea class="wide" name="message" placeholder="Кратко опишите задачу"></textarea>
+            <button class="btn wide" type="submit">Отправить заявку</button>
+            <div class="form-note" id="consultMsg"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="socials" class="about">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <div class="eyebrow">Соцсети</div>
+            <h2 class="title">Где читать и смотреть</h2>
+          </div>
+        </div>
+        <div class="socials reveal">
+          <a class="social" href="https://t.me/PlaksinVE" target="_blank" rel="noopener">
+            <img class="social-logo" src="./icons/telegram.svg" alt="Telegram">
+            <span>Telegram</span>
+          </a>
+          <a class="social" href="https://max.ru/join/I11N4nn2kVrpCVq5nq1ICozbFP9QCgYT_GhR-R2n8Bg" target="_blank" rel="noopener">
+            <img class="social-logo" src="./icons/max.png" alt="Max">
+            <span>Max</span>
+          </a>
+          <a class="social" href="https://tenchat.ru/4944705" target="_blank" rel="noopener">
+            <img class="social-logo" src="./icons/tenchat.png" alt="TenChat">
+            <span>TenChat</span>
+          </a>
+          <a class="social" href="https://vk.com/plaksinve" target="_blank" rel="noopener">
+            <img class="social-logo" src="./icons/vk.svg" alt="VK">
+            <span>VK</span>
+          </a>
+          <a class="social" href="https://rutube.ru/channel/30906448/" target="_blank" rel="noopener">
+            <img class="social-logo" src="./icons/rutube.png" alt="Rutube">
+            <span>Rutube</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">© <span id="year"></span> Вячеслав Плаксин. Новости, статьи, интервью и консультации.</div>
+  </footer>
+
+  <div class="modal" id="modal">
+    <div class="modal-card">
+      <button class="modal-close" id="closeModal" aria-label="Закрыть">×</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    const API_BASE = 'https://mao-unhesitative-greedily.ngrok-free.dev';
+    const menu = document.getElementById('menu');
+    document.getElementById('burger').onclick = () => menu.classList.toggle('open');
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if(e.isIntersecting) e.target.classList.add('show');
+      });
+    }, {threshold:.12});
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    const fallbackQuotes = [
+      'Развитие российских технологий и расширение международного сотрудничества в области борьбы с терроризмом являются ключевыми направлениями государственной политики и стратегическими задачами в обеспечении национальной безопасности.',
+      'Стратегически важно, чтобы вопрос формирования предпринимательской культуры и навыков стал приоритетом в системе образования и государственной поддержки.',
+      'БПЛА — это новый вид угрозы, который постоянно совершенствуется. На сегодняшний день ни у кого нет однозначного решения.',
+      'Настоящая красота и функциональность — результат тяжелой и слаженной командной работы, которая стоит за каждым успешным проектом.',
+      'Система контроля доступа — ключевой компонент любой интегрированной системы безопасности объекта.',
+      'В современном мире дроны представляют значительную угрозу объектам ТЭК. Улавливающие сети являются оптимальным решением.',
+      'Наша тема — системы оповещения при угрозе совершения террористического акта чрезвычайно актуальна. Ситуация требует немедленных действий.',
+      'Безопасность энергетической инфраструктуры сегодня — сложный, многомерный вызов, требующий объединения научных, инженерных и управленческих решений.',
+      'Многие по сей день верят в волшебную «красную кнопку», которая позволит решить все проблемы с беспилотниками.',
+      'Объединение усилий в области просветительской работы по транспортной безопасности и внедрение современных систем защиты от беспилотников — важные шаги к созданию более безопасной среды.',
+      'Для повышения безопасности объектов и инфраструктуры необходимо создавать единую интегрированную систему защиты.',
+      'Сегодня отрасль сталкивается с серьёзными вызовами в вопросах комплексной защиты объектов транспортной инфраструктуры от беспилотных угроз.',
+      'В условиях роста угроз со стороны беспилотных летательных аппаратов очень важно объединять усилия науки, промышленности и образования.',
+      'Несмотря на то, что Комиссия достаточно молода, у нас есть необходимые компетенции и квалифицированные специалисты, чтобы освещать проблемы и помогать в их решении.',
+      'Транспортная безопасность является самой зарегулированной сферой. Всех нужно приводить к единым правилам и общей системе координации.',
+      'Безопасность страны начинается с безопасности каждого отдельного объекта.',
+      'Основа безопасности — защищённый и уверенный в завтрашнем дне человек по ту сторону экрана.'
+    ];
+
+    let quotes = fallbackQuotes;
+    let q = 0;
+
+    function setTextWithFade(el, text, wrapQuotes){
+      if(!el) return;
+      el.classList.add('switching');
+      setTimeout(() => {
+        el.textContent = wrapQuotes ? '“' + text + '”' : text;
+        el.classList.remove('switching');
+      }, 280);
+    }
+
+    function setQuote(){
+      const text = quotes[q % quotes.length];
+      setTextWithFade(document.getElementById('heroQuote'), text, false);
+      setTextWithFade(document.getElementById('rotatingQuote'), text, true);
+      q++;
+    }
+
+    fetch(API_BASE + '/api/quotes')
+      .then(r => r.json())
+      .then(data => { quotes = Array.isArray(data) && data.length ? data : fallbackQuotes; setQuote(); })
+      .catch(setQuote);
+
+    setInterval(setQuote, 10000);
+
+    const grid = document.getElementById('newsGrid');
+    const image = src => src || './news-placeholder.jpg';
+
+    function fmtDate(d){
+      try { return new Date(d).toLocaleDateString('ru-RU'); }
+      catch { return d || ''; }
+    }
+
+    function escapeHtml(s){
+      return String(s || '').replace(/[&<>"']/g, m => ({
+        '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#039;'
+      }[m]));
+    }
+
+    async function loadNews(){
+      try{
+        const data = await fetch(API_BASE + '/api/news').then(r => r.json());
+        const items = data.filter(n => n.status !== 'draft');
+        if(!items.length) return;
+
+        grid.innerHTML = items.slice(0,6).map(n => `
+          <article class="card reveal" onclick="openNews('${n.slug}')">
+            <img class="thumb" src="${image(n.cover)}" alt="" onerror="this.style.display='none'">
+            <div class="pad">
+              <div class="date">${fmtDate(n.date)}</div>
+              <div class="tag">${escapeHtml(n.topic || 'Новости')}</div>
+              <h3>${escapeHtml(n.title)}</h3>
+              <p class="muted">${escapeHtml(n.excerpt || String(n.body || '').slice(0,120))}...</p>
+              <span class="read">Читать дальше →</span>
+            </div>
+          </article>
+        `).join('');
+
+        document.querySelectorAll('.card.reveal').forEach(el => io.observe(el));
+      }catch(e){
+        console.log(e);
+      }
+    }
+
+    async function openNews(slug){
+      const n = await fetch(API_BASE + '/api/news/' + slug).then(r => r.json());
+      document.getElementById('modalBody').innerHTML = `
+        <img class="thumb" style="border-radius:20px;aspect-ratio:2/1" src="${image(n.cover)}" alt="" onerror="this.style.display='none'">
+        <p class="date">${fmtDate(n.date)} · ${escapeHtml(n.topic || 'Новости')}</p>
+        <h2 class="title" style="font-size:42px">${escapeHtml(n.title)}</h2>
+        <p class="bio-text">${escapeHtml(n.body).replace(/\n/g,'<br>')}</p>
+        ${(n.gallery || []).length ? `<div class="gallery">${n.gallery.map(src => `<img src="${src}" alt="">`).join('')}</div>` : ''}
+      `;
+      document.getElementById('modal').classList.add('open');
+    }
+
+    window.openNews = openNews;
+    document.getElementById('closeModal').onclick = () => document.getElementById('modal').classList.remove('open');
+    document.getElementById('modal').onclick = e => {
+      if(e.target.id === 'modal') e.currentTarget.classList.remove('open');
+    };
+
+    const consultForm = document.getElementById('consultForm');
+    if(consultForm){
+      consultForm.addEventListener('submit', async e => {
+        e.preventDefault();
+        const msg = document.getElementById('consultMsg');
+        msg.textContent = 'Отправляем...';
+        const body = Object.fromEntries(new FormData(consultForm));
+        try{
+          const r = await fetch(API_BASE + '/api/consultations', {
+            method:'POST',
+            headers:{'Content-Type':'application/json'},
+            body:JSON.stringify(body)
+          });
+          const data = await r.json().catch(()=>({}));
+          if(!r.ok) throw new Error(data.error || 'Не удалось отправить заявку');
+          consultForm.reset();
+          msg.textContent = 'Заявка отправлена. Мы свяжемся с вами.';
+        }catch(err){
+          msg.textContent = err.message || 'Ошибка отправки';
+        }
+      });
+    }
+
+    loadNews();
+  </script>
+</body>
+</html>
